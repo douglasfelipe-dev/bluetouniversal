@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050d1e">
+  <meta name="description" content="BluetoothMouseFix — reconexão automática e universal para mouses Bluetooth. Aprenda, conecte e nunca mais exclua e adicione seu mouse de novo. Por Douglas Felipe Dev.">
+  <title>BluetoothMouseFix — Reconexão Universal | Douglas Felipe Dev</title>
+  <link rel="icon" type="image/png" href="assets/img/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Fundo visual em camadas (parallax) -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__grid" data-parallax="0.12"></div>
+    <div class="ambient__glow ambient__glow--a" data-parallax="0.28"></div>
+    <div class="ambient__glow ambient__glow--b" data-parallax="-0.18"></div>
+    <div class="ambient__noise"></div>
+  </div>
+
+  <!-- Navegação -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#hero" aria-label="BluetoothMouseFix — início">
+      <img src="assets/img/icone.png" alt="" class="nav__logo">
+      <span class="nav__name">BluetoothMouseFix</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#funcionalidades">Recursos</a>
+      <a href="#demonstracao">Demonstração</a>
+      <a href="#compatibilidade">Compatibilidade</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav__cta" href="#lancamento">Lançamento</a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero section" id="hero">
+      <div class="hero__inner shell">
+        <div class="hero__copy" data-reveal>
+          <div class="hero__badge"><span class="pulse-dot"></span> Versão universal em preparação</div>
+          <h1 class="hero__title">Seu mouse Bluetooth.<br><em>Sempre conectado.</em></h1>
+          <p class="hero__lead">
+            Esqueça excluir e adicionar o mouse de novo depois que ele dorme ou após uma atualização do Windows.
+            O BluetoothMouseFix aprende o aparelho automaticamente e restabelece a conexão sozinho, sem exigir administrador.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#lancamento" data-magnetic>
+              <span>Acompanhar lançamento</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#demonstracao" data-magnetic>Ver como funciona</a>
+          </div>
+          <div class="hero__facts" aria-label="Resumo técnico">
+            <div><strong>Sem Admin</strong><span>Instala e inicia por usuário</span></div>
+            <div><strong>Portátil</strong><span>Teste sem instalar</span></div>
+            <div><strong>Universal</strong><span>Aprende o mouse sozinho</span></div>
+          </div>
+        </div>
+
+        <div class="hero__stage" data-reveal>
+          <div class="stage-frame" id="heroStage">
+            <canvas id="heroCanvas" aria-label="Cena 3D interativa do núcleo Bluetooth"></canvas>
+            <div class="stage-frame__hud stage-frame__hud--top">
+              <span class="hud-chip"><i class="dot dot--mint"></i> NÚCLEO ATIVO</span>
+              <span class="hud-chip">ARRASTE PARA GIRAR</span>
+            </div>
+            <div class="stage-frame__hud stage-frame__hud--bottom">
+              <span class="hud-readout" id="heroReadout">BLE HID · AGUARDANDO ANÚNCIO</span>
+            </div>
+            <button class="stage-frame__pulse" id="heroPulse" aria-label="Simular reconexão 3D">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8M18.4 5.6l-2.8 2.8m-7.2 7.2-2.8 2.8"/></svg>
+              Simular reconexão
+            </button>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#sobre" aria-label="Rolar para a próxima seção"><span></span></a>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section about" id="sobre">
+      <div class="shell about__grid">
+        <div class="about__visual" data-parallax="0.14">
+          <div class="orbit-card">
+            <div class="orbit-card__ring orbit-card__ring--1"></div>
+            <div class="orbit-card__ring orbit-card__ring--2"></div>
+            <div class="orbit-card__core">
+              <img src="assets/img/icone.png" alt="Ícone do BluetoothMouseFix">
+            </div>
+            <div class="orbit-card__sat orbit-card__sat--1" data-tilt><span>BLE</span></div>
+            <div class="orbit-card__sat orbit-card__sat--2" data-tilt><span>AUTO</span></div>
+            <div class="orbit-card__sat orbit-card__sat--3" data-tilt><span>PC</span></div>
+          </div>
+        </div>
+        <div class="about__text" data-reveal>
+          <h2 class="section-title">Um problema simples.<br>Uma solução que acompanha você.</h2>
+          <p>
+            Mouses Bluetooth de baixo consumo podem trocar de endereço ao acordar ou após uma atualização do Windows.
+            O sistema mantém o pareamento antigo, mostra o aparelho como emparelhado, mas não restabelece a conexão —
+            obrigando a excluir e adicionar o mouse repetidamente.
+          </p>
+          <p>
+            O <strong>BluetoothMouseFix</strong> monitora os anúncios BLE, aprende o padrão do seu mouse e faz o novo
+            pareamento automaticamente em segundo plano. Sem abrir configurações, sem digitar PIN, sem interromper o que você está fazendo.
+          </p>
+          <div class="about__quote">
+            <span class="about__quote-mark" aria-hidden="true">“</span>
+            A mesma lógica funciona em qualquer computador: ao instalar, ele aprende o mouse daquele ambiente e passa a proteger a conexão dali em diante.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDADES -->
+    <section class="section features" id="funcionalidades">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Recursos pensados para não pedir atenção</h2>
+          <p>Cada recurso existe para resolver uma etapa real do desconexão → reconexão. Clique nos cards para explorar.</p>
+        </div>
+        <div class="feature-grid" id="featureGrid">
+          <button class="feature-card" data-feature="learn" data-tilt aria-expanded="false">
+            <span class="feature-card__icon" data-icon="learn"></span>
+            <h3>Aprendizado automático</h3>
+            <p>Reconhece o prefixo estável e o perfil HID do mouse na primeira vez, sem endereço fixo no programa.</p>
+            <span class="feature-card__more">Ver detalhe <i></i></span>
+          </button>
+          <button class="feature-card" data-feature="pair" data-tilt aria-expanded="false">
+            <span class="feature-card__icon" data-icon="pair"></span>
+            <h3>Pareamento silencioso</h3>
+            <p>Aceita automaticamente o pareamento Just Works quando o mouse anuncia um endereço novo.</p>
+            <span class="feature-card__more">Ver detalhe <i></i></span>
+          </button>
+          <button class="feature-card" data-feature="clean" data-tilt aria-expanded="false">
+            <span class="feature-card__icon" data-icon="clean"></span>
+            <h3>Limpeza de vínculos</h3>
+            <p>Remove entradas órfãs deixadas no Windows por endereços antigos, mantendo a lista de dispositivos limpa.</p>
+            <span class="feature-card__more">Ver detalhe <i></i></span>
+          </button>
+          <button class="feature-card" data-feature="repair" data-tilt aria-expanded="false">
+            <span class="feature-card__icon" data-icon="repair"></span>
+            <h3>Reparo pós-atualização</h3>
+            <p>Um clique desfaz vínculos antigos e desativa a suspensão seletiva USB após uma atualização do Windows.</p>
+            <span class="feature-card__more">Ver detalhe <i></i></span>
+          </button>
+          <button class="feature-card" data-feature="autostart" data-tilt aria-expanded="false">
+            <span class="feature-card__icon" data-icon="autostart"></span>
+            <h3>Início com o Windows</h3>
+            <p>Ativação por usuário, sem privilégio de Administrador, com opção de ligar ou desligar a qualquer momento.</p>
+            <span class="feature-card__more">Ver detalhe <i></i></span>
+          </button>
+          <button class="feature-card" data-feature="portable" data-tilt aria-expanded="false">
+            <span class="feature-card__icon" data-icon="portable"></span>
+            <h3>Instalador e portátil</h3>
+            <p>Use o instalador gráfico ou execute a versão portátil direto de uma pasta ou pendrive, sem instalar nada.</p>
+            <span class="feature-card__more">Ver detalhe <i></i></span>
+          </button>
+        </div>
+        <div class="feature-detail" id="featureDetail" aria-live="polite">
+          <span class="feature-detail__tag">DETALHE DO RECURSO</span>
+          <h3 id="featureDetailTitle">Aprendizado automático</h3>
+          <p id="featureDetailText">Selecione um card acima para ver como cada etapa funciona.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMONSTRAÇÃO -->
+    <section class="section demo" id="demonstracao">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Veja o ciclo acontecer</h2>
+          <p>Uma simulação interativa do que o aplicativo faz entre o mouse dormir e voltar a funcionar.</p>
+        </div>
+        <div class="demo__board" data-reveal>
+          <div class="demo__stage">
+            <canvas id="demoCanvas" aria-label="Animação 3D do ciclo de reconexão"></canvas>
+            <div class="demo__caption" id="demoCaption">Aguardando o mouse acordar…</div>
+          </div>
+          <div class="demo__panel">
+            <div class="demo__steps" id="demoSteps" role="list">
+              <button class="demo__step is-active" data-step="0" role="listitem"><span class="demo__num">1</span><span><strong>Mouse dorme</strong><small>Endereço BLE antigo deixa de anunciar</small></span></button>
+              <button class="demo__step" data-step="1" role="listitem"><span class="demo__num">2</span><span><strong>Novo anúncio</strong><small>Ao acordar, o mouse transmite um endereço novo</small></span></button>
+              <button class="demo__step" data-step="2" role="listitem"><span class="demo__num">3</span><span><strong>Pareamento automático</strong><small>O app aceita Just Works e reconecta em segundo plano</small></span></button>
+              <button class="demo__step" data-step="3" role="listitem"><span class="demo__num">4</span><span><strong>Conexão estável</strong><small>HID pronto para uso, sem excluir nem readicionar</small></span></button>
+            </div>
+            <div class="demo__controls">
+              <button class="btn btn--primary btn--sm" id="demoPlay">Reproduzir ciclo</button>
+              <button class="btn btn--ghost btn--sm" id="demoNext">Próxima etapa</button>
+            </div>
+            <div class="demo__log" id="demoLog" aria-live="polite">
+              <div><span>08:17:01</span> Monitor BLE iniciado</div>
+              <div><span>08:17:04</span> Anúncio detectado · Prefixo conhecido</div>
+              <div><span>08:17:04</span> PairingRequested: ConfirmOnly</div>
+              <div><span>08:17:05</span> PairAsync=Paired · Conn=Connected</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPATIBILIDADE -->
+    <section class="section compat" id="compatibilidade">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Compatibilidade confirmada</h2>
+          <p>Apenas o que foi verificado em testes reais — nada de promessas sem comprovação.</p>
+        </div>
+        <div class="compat__grid">
+          <div class="compat__col" data-reveal>
+            <h3>Sistemas</h3>
+            <ul class="check-list">
+              <li>Windows 10 e Windows 11 (testado em Windows 11 Home)</li>
+              <li>Executável MSIL — compatível com x64 e x86</li>
+              <li>.NET Framework 4.8 (presente no Windows 10/11)</li>
+            </ul>
+          </div>
+          <div class="compat__col" data-reveal>
+            <h3>Dispositivos e requisitos</h3>
+            <ul class="check-list">
+              <li>Adaptador Bluetooth com suporte a Bluetooth Low Energy (BLE)</li>
+              <li>Mouses BLE HID (perfil de mouse GATT / Appearance 962)</li>
+              <li>Mouse precisa estar ligado e anunciando ao ser acordado</li>
+            </ul>
+          </div>
+          <div class="compat__col compat__col--note" data-reveal>
+            <h3>Fora do escopo</h3>
+            <p class="compat__note">
+              O aplicativo atua no computador: não altera o firmware do mouse. Mouses sem BLE ou que não aceitem
+              pareamento <em>Just Works</em> não são cobertos. A reversão de driver é opcional e pede confirmação de Administrador.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="section diff" id="diferenciais">
+      <div class="shell diff__grid">
+        <div data-reveal>
+          <h2 class="section-title">Feito para sumir da sua rotina</h2>
+          <p class="diff__lead">O melhor aplicativo de utilidade é aquele que você não precisa abrir. Ele fica na bandeja, aprende o seu mouse e trabalha quando o Windows falha.</p>
+          <div class="diff__stats">
+            <div><strong>0</strong><span>cliques para reconectar</span></div>
+            <div><strong>0</strong><span>privilégios de Admin obrigatórios</span></div>
+            <div><strong>1</strong><span>config aprendida por ambiente</span></div>
+          </div>
+        </div>
+        <div class="diff__icons" data-reveal>
+          <button class="icon3d" data-icon3d="shield" aria-label="Sem administrador"><span></span><em>Sem Admin</em></button>
+          <button class="icon3d" data-icon3d="link" aria-label="Conexão automática"><span></span><em>Auto-repair</em></button>
+          <button class="icon3d" data-icon3d="cube" aria-label="Portátil"><span></span><em>Portátil</em></button>
+          <button class="icon3d" data-icon3d="pulse" aria-label="Monitoramento contínuo"><span></span><em>24/7</em></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="section gallery" id="galeria">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Capturas reais do produto</h2>
+          <p>Interface, instalador e identidade visual. Clique para ampliar.</p>
+        </div>
+        <div class="gallery__grid">
+          <button class="shot" data-img="assets/img/painel.png" data-caption="Painel de controle — status, mouses aprendidos, log e ações de reparo" data-tilt data-reveal>
+            <img src="assets/img/painel.png" alt="Painel de controle do BluetoothMouseFix" loading="lazy">
+            <span class="shot__label">Painel de controle</span>
+          </button>
+          <button class="shot" data-img="assets/img/instalador.png" data-caption="Instalador gráfico sem Administrador — pastas, atalhos e início com o Windows" data-tilt data-reveal>
+            <img src="assets/img/instalador.png" alt="Instalador gráfico do BluetoothMouseFix" loading="lazy">
+            <span class="shot__label">Instalador</span>
+          </button>
+          <button class="shot shot--icon" data-img="assets/img/icone.png" data-caption="Ícone oficial em multi-resolução (16 a 256 px)" data-tilt data-reveal>
+            <img src="assets/img/icone.png" alt="Ícone do BluetoothMouseFix" loading="lazy">
+            <span class="shot__label">Identidade visual</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="shell faq__layout">
+        <div data-reveal>
+          <h2 class="section-title">Perguntas frequentes</h2>
+          <p class="faq__intro">Respostas diretas sobre instalação, funcionamento e limites confirmados.</p>
+        </div>
+        <div class="accordion" id="accordion" data-reveal>
+          <div class="acc__item">
+            <button class="acc__q" aria-expanded="false"><span>Preciso de Administrador para instalar?</span><i></i></button>
+            <div class="acc__a"><div><p>Não. O instalador e o início automático usam a pasta e o registro do próprio usuário. Somente a reversão opcional de driver pede UAC, e apenas se você clicar nessa opção.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__q" aria-expanded="false"><span>Vai funcionar se eu formatar ou trocar de computador?</span><i></i></button>
+            <div class="acc__a"><div><p>Sim. Copie a pasta ou rode o instalador no novo ambiente, dê um clique no mouse e o aplicativo aprende o aparelho automaticamente, sem endereço gravado no código.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__q" aria-expanded="false"><span>E se o Windows atualizar e o problema voltar?</span><i></i></button>
+            <div class="acc__a"><div><p>O menu traz a ação <strong>Reparar (pós-update)</strong>, que desfaz vínculos órfãos e desativa a suspensão seletiva USB. Há também a opção opcional de reverter o driver Bluetooth para a versão anterior do WinSxS.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__q" aria-expanded="false"><span>O aplicativo conserta o firmware do mouse?</span><i></i></button>
+            <div class="acc__a"><div><p>Não. Ele atua no lado do computador, automatizando detecção e pareamento. Se o mouse deixar de transmitir anúncios BLE, nenhum software no PC consegue forçá-lo a anunciar.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__q" aria-expanded="false"><span>Posso testar sem instalar?</span><i></i></button>
+            <div class="acc__a"><div><p>Sim. A versão portátil contém o mesmo aplicativo universal e pode ser executada diretamente de uma pasta ou pendrive, com opção de ativar o início automático depois.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANÇAMENTO: CONSTRUTOR 3D + CONTAGEM INFINITA -->
+    <section class="section launch" id="lancamento">
+      <div class="shell launch__head" data-reveal>
+        <h2 class="section-title">O instalador está em construção</h2>
+        <p>Uma nova etapa está sendo montada. Acompanhe o lançamento pelo link oficial.</p>
+      </div>
+
+      <div class="launch__grid shell">
+        <div class="constructor" data-reveal>
+          <div class="constructor__bar">
+            <span class="hud-chip"><i class="dot dot--cyan"></i> CONSTRUTOR 3D</span>
+            <span class="hud-chip" id="constructorPhase">MONTANDO MÓDULO</span>
+          </div>
+          <canvas id="builderCanvas" aria-label="Animação 3D de um construtor montando o aplicativo em ciclo contínuo"></canvas>
+          <div class="constructor__footer">
+            <span id="builderStatus">Ciclo de montagem em andamento</span>
+            <button class="btn btn--ghost btn--sm" id="builderRestart">Reiniciar ciclo</button>
+          </div>
+        </div>
+
+        <div class="countdown-card" data-reveal>
+          <div class="countdown-card__top">
+            <span class="hud-chip"><i class="dot dot--mint"></i> CONTAGEM CONTÍNUA</span>
+            <div class="countdown-card__controls">
+              <button class="icon-btn" id="cdPause" aria-label="Pausar contagem" title="Pausar/continuar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+              </button>
+              <button class="icon-btn" id="cdReset" aria-label="Reiniciar contagem" title="Reiniciar ciclo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="countdown-card__label">Próximo ciclo de lançamento em</p>
+          <div class="countdown" id="countdown" role="timer" aria-live="off">
+            <div class="countdown__unit"><strong id="cdDays">00</strong><span>dias</span></div>
+            <div class="countdown__sep">:</div>
+            <div class="countdown__unit"><strong id="cdHours">00</strong><span>horas</span></div>
+            <div class="countdown__sep">:</div>
+            <div class="countdown__unit"><strong id="cdMin">00</strong><span>min</span></div>
+            <div class="countdown__sep">:</div>
+            <div class="countdown__unit"><strong id="cdSec">00</strong><span>seg</span></div>
+          </div>
+          <div class="countdown__track"><span id="cdProgress"></span></div>
+          <p class="countdown-card__note">Ciclo infinito: ao zerar, uma nova contagem se inicia automaticamente junto com a montagem 3D.</p>
+          <a class="btn btn--primary btn--full" id="launchLink" href="https://linktr.ee/douglasfelipe.dev?utm_source=linktree_profile_share&amp;ltsid=97bc90b8-e83f-440c-8bfb-11002a705a43" target="_blank" rel="noopener noreferrer" data-magnetic>
+            <span>Acompanhar lançamento</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <button class="btn btn--ghost btn--full btn--copy" id="copyLink">Copiar link de acompanhamento</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section final-cta">
+      <div class="shell final-cta__inner" data-reveal>
+        <h2>Pronto para não excluir seu mouse nunca mais?</h2>
+        <p>Acompanhe o lançamento oficial e fique por dentro de cada atualização.</p>
+        <a class="btn btn--primary btn--lg" href="https://linktr.ee/douglasfelipe.dev?utm_source=linktree_profile_share&amp;ltsid=97bc90b8-e83f-440c-8bfb-11002a705a43" target="_blank" rel="noopener noreferrer" data-magnetic>
+          <span>Ir para o link oficial</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="shell footer__grid">
+      <div class="footer__brand">
+        <img src="assets/img/icone.png" alt="">
+        <div><strong>BluetoothMouseFix</strong><span>Reconexão automática e universal para mouses Bluetooth</span></div>
+      </div>
+      <nav class="footer__nav" aria-label="Navegação do rodapé">
+        <a href="#sobre">Sobre</a>
+        <a href="#funcionalidades">Recursos</a>
+        <a href="#demonstracao">Demonstração</a>
+        <a href="#compatibilidade">Compatibilidade</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#faq">FAQ</a>
+        <a href="#lancamento">Lançamento</a>
+      </nav>
+      <div class="footer__credit">
+        <a href="https://linktr.ee/douglasfelipe.dev?utm_source=linktree_profile_share&amp;ltsid=97bc90b8-e83f-440c-8bfb-11002a705a43" target="_blank" rel="noopener noreferrer">By Douglas Felipe Dev</a>
+        <small>Site oficial de apresentação · Sem backend · Pronto para GitHub Pages</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada" hidden>
+    <button class="lightbox__close" id="lightboxClose" aria-label="Fechar">×</button>
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/scene3d.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
